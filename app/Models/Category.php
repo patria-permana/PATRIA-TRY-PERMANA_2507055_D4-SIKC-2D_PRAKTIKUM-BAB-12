@@ -12,7 +12,8 @@ class Category extends Model
         'description',
     ];
 
-    public function categories(): HasMany{
+    public function reports(): HasMany
+    {
         return $this->hasMany(Report::class);
     }
 }
