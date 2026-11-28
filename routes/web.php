@@ -15,14 +15,17 @@ Route::get('/laporan', [HomeController::class, 'laporan'])->name('laporan');
 
 // Route::get('/reports/{id}', [ReportController::class, 'show'])->name('reports.show');
 
-Route::resource('categories', CategoryController::class);
+// Kategori hanya untuk admin (nama route categories.* dipakai oleh view).
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('categories', CategoryController::class);
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
 
 Route::middleware('auth')->group(function () {

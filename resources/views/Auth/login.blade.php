@@ -24,6 +24,11 @@
             <label for="" class="form-check-label">Ingat Saya</label>
         </div>
         <button class="btn btn-primary">Log In</button>
+
+        <p class="mt-3 mb-0">
+            Belum punya akun?
+            <a href="{{ route('register') }}">Daftar di sini</a>
+        </p>
     </form>
 </div>
 

@@ -65,6 +65,8 @@ class ReportController extends Controller
     public function edit(string $id)
     {
         $report = Report::findOrFail($id);
+        $this->authorizeReport($report);
+
         $categories = Category::all();
 
         return view('reports.edit', compact('report', 'categories'));
@@ -73,6 +75,7 @@ class ReportController extends Controller
     public function update(Request $request, string $id)
     {
         $report = Report::findOrFail($id);
+        $this->authorizeReport($report);
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -96,22 +99,31 @@ class ReportController extends Controller
             ->with('success', 'Laporan berhasil diperbarui');
     }
 
-    public function destroy(string $data){
-        
+    public function destroy(string $id)
+    {
+        $report = Report::findOrFail($id);
+        $this->authorizeReport($report);
 
-        $report = Report::findorFail($data);
         $report->delete();
 
-        if($report->photo){
+        if ($report->photo) {
             Storage::disk('public')->delete($report->photo);
         }
 
         return redirect()
-        ->route('reports.index')
-        ->with('success', 'Laporan berhasil dihapus');
-
-
+            ->route('reports.index')
+            ->with('success', 'Laporan berhasil dihapus');
     }
 
-    
+    /**
+     * Hanya pemilik laporan atau admin yang boleh mengubah/menghapus.
+     */
+    private function authorizeReport(Report $report): void
+    {
+        abort_unless(
+            $report->user_id === Auth::id() || Auth::user()?->role === 'admin',
+            403,
+            'Anda tidak berhak mengubah laporan ini.'
+        );
+    }
 }

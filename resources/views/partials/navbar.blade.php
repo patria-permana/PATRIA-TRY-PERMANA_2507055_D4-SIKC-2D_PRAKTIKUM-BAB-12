@@ -10,7 +10,8 @@
     </div>
 
     @guest
-        <a href="{{ route('login') }}" class="btn btn-primary btn-sm me-5">Log In</a>
+        <a href="{{ route('login') }}" class="btn btn-primary btn-sm me-2">Log In</a>
+        <a href="{{ route('register') }}" class="btn btn-outline-light btn-sm me-5">Daftar</a>
     @endguest
 
     @auth

@@ -30,17 +30,20 @@
                 <td>{{$report -> status }}</td>
                 <td>
                     <a href="{{ route('reports.show', $report->id) }}" class="btn btn-info btn-sm">Detail</a>
-                <a href="{{ route('reports.edit', $report->id) }}" class="btn btn-warning btn-sm ">Edit</a>
-                <form action="{{ route('reports.destroy', $report->id) }}"
-                    method="POST" class="d-inline" onsubmit="return confirm('Hapus Laporan Ini?')">
-                    @csrf
-                    @method('DELETE')
-                    <button class="btn btn-danger btn-sm">Hapus</button>
-                </form>
+
+                    @if (auth()->id() === $report->user_id || auth()->user()?->role === 'admin')
+                        <a href="{{ route('reports.edit', $report->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="{{ route('reports.destroy', $report->id) }}"
+                            method="POST" class="d-inline" onsubmit="return confirm('Hapus Laporan Ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-danger btn-sm">Hapus</button>
+                        </form>
+                    @endif
                 </td>
             </tr>
             @empty
-            <tr><td colspan="5" class="text-center">Belum ada laporan</td></tr>
+            <tr><td colspan="6" class="text-center">Belum ada laporan</td></tr>
             @endforelse
         </tbody>
         </table>

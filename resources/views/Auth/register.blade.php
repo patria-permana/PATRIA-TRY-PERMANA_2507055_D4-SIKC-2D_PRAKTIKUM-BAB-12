@@ -24,7 +24,8 @@
 
         <div class="mb-3">
             <label for="">Password</label>
-            <input type="password" class="form-control" name="password">
+            <input type="password" class="form-control @error('password') is-invalid @enderror" name="password">
+            @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
 
         <div class="mb-3">
@@ -33,6 +34,11 @@
         </div>
 
         <button class="btn btn-primary">Daftar</button>
+
+        <p class="mt-3 mb-0">
+            Sudah punya akun?
+            <a href="{{ route('login') }}">Masuk di sini</a>
+        </p>
     </form>
 </div>
 @endsection
